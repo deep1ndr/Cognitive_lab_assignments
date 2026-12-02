@@ -1,0 +1,24 @@
+data = {
+    "Name": ["Amit", "Neha", "Raj", "Priya", "Karan"],
+    "Branch": ["CSE", "IT", "CSE", "IT", "ECE"],
+    "Marks": [78, 92, 65, 85, 92]
+}
+
+df = pd.DataFrame(data)
+print("Shape:", df.shape)
+print(df.describe())
+
+marks = df["Marks"].tolist()
+marks.sort(reverse=True)
+print("Top 3 marks:", marks[:3])
+
+result = {name: mark for name, mark in zip(df["Name"], df["Marks"]) if mark >= 75}
+print(result)
+
+cse_students = df[(df["Branch"] == "CSE") & (df["Marks"] > 70)]
+print(cse_students)
+
+highest = df["Marks"].max()
+toppers = df[df["Marks"] == highest]["Name"].tolist()
+print("Highest marks:", highest)
+print("Students:", toppers)
